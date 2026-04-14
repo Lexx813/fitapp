@@ -17,10 +17,8 @@ export default function WaitlistForm({ source = 'hero' }: WaitlistFormProps) {
     setStatus('loading')
     setErrorMessage('')
 
-    // Check if Supabase is configured
     if (!supabase) {
       console.log('Waitlist signup (Supabase not configured):', email, source)
-      // Still show success for demo purposes
       setStatus('success')
       setEmail('')
       return
@@ -30,8 +28,8 @@ export default function WaitlistForm({ source = 'hero' }: WaitlistFormProps) {
       const { error } = await supabase
         .from('waitlist')
         .insert([
-          { 
-            email, 
+          {
+            email,
             source,
             signed_up_at: new Date().toISOString()
           }
@@ -39,7 +37,6 @@ export default function WaitlistForm({ source = 'hero' }: WaitlistFormProps) {
 
       if (error) {
         if (error.code === '23505') {
-          // Duplicate email
           setErrorMessage('You\'re already on the list!')
           setStatus('error')
         } else {
@@ -58,7 +55,7 @@ export default function WaitlistForm({ source = 'hero' }: WaitlistFormProps) {
 
   if (status === 'success') {
     return (
-      <div className="px-6 py-4 border border-[var(--accent)] bg-[var(--accent-glow)] text-[var(--accent)] animate-fade-in-up">
+      <div className="px-6 py-4 border border-accent bg-accent-glow text-accent animate-fade-in-up">
         🎉 You&apos;re on the list! We&apos;ll be in touch soon.
       </div>
     )
@@ -73,12 +70,12 @@ export default function WaitlistForm({ source = 'hero' }: WaitlistFormProps) {
         placeholder="Enter your email"
         required
         disabled={status === 'loading'}
-        className="flex-1 px-6 py-4 bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-colors focus:border-[var(--accent)] disabled:opacity-50"
+        className="flex-1 px-6 py-4 bg-bg-card border border-border text-text-primary placeholder-text-muted outline-none transition-colors focus:border-accent disabled:opacity-50"
       />
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="px-8 py-4 bg-[var(--accent)] text-[var(--bg-primary)] font-semibold uppercase tracking-wider transition-all hover:bg-[var(--accent-dim)] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_var(--accent-glow)] disabled:opacity-50 disabled:hover:translate-y-0 whitespace-nowrap"
+        className="px-8 py-4 bg-accent text-bg-primary font-semibold uppercase tracking-wider transition-all hover:bg-accent-dim hover:-translate-y-0.5 hover:shadow-[0_10px_30px_var(--color-accent-glow)] disabled:opacity-50 disabled:hover:translate-y-0 whitespace-nowrap"
       >
         {status === 'loading' ? 'Joining...' : 'Join Waitlist'}
       </button>
